@@ -1,0 +1,51 @@
+{
+  "name": "@toukapng/mcp-server",
+  "version": "0.1.0",
+  "description": "Remove or replace backgrounds and remove objects using local images, masks or HTTPS URLs.",
+  "mcpName": "io.github.qxm1501649328/toukapng-mcp-server",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "toukapng-mcp-server": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qxm1501649328/toukapng-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qxm1501649328/toukapng-mcp-server/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "toukapng"
+  ],
+  "homepage": "https://toukapng.com",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/cli.js', 0o755)\"",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "file-type": "22.0.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

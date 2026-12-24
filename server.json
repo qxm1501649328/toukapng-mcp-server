@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qxm1501649328/toukapng-mcp-server",
+  "title": "ToukaPNG",
+  "description": "Remove or replace backgrounds and remove objects using local images, masks or HTTPS URLs.",
+  "version": "0.1.0",
+  "websiteUrl": "https://toukapng.com/settings/api-keys",
+  "repository": {
+    "url": "https://github.com/qxm1501649328/toukapng-mcp-server",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@toukapng/mcp-server",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TOUKAPNG_API_KEY",
+          "description": "Create an API key at https://toukapng.com/settings/api-keys",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "TOUKAPNG_MCP_URL",
+          "description": "Optional trusted MCP endpoint override.",
+          "default": "https://toukapng.com/api/mcp"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://toukapng.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Enter Bearer followed by a space and your API key.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
