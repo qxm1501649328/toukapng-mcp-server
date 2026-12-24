@@ -4,7 +4,7 @@
   "title": "ToukaPNG",
   "description": "Remove or replace backgrounds and remove objects using local images, masks or HTTPS URLs.",
   "version": "0.1.0",
-  "websiteUrl": "https://toukapng.com/settings/api-keys",
+  "websiteUrl": "https://toukapng.com/mcp",
   "repository": {
     "url": "https://github.com/qxm1501649328/toukapng-mcp-server",
     "source": "github"
